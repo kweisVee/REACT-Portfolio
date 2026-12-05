@@ -1,57 +1,52 @@
-import { NavContainer, NavMobileIcon, NavMenu, NavLinks } from './NavElements'
-import { FaBars } from 'react-icons/fa'
-import 'animate.css'
+import React, { useState } from 'react'
+import { Link } from 'react-scroll'
 
-const Nav = ({ toggle }) => {
-    const items = [
-        {
-            name: 'About Me',
-            color: '#f44336',
-            href: 'about',
-        },
-        {
-            name: 'Projects',
-            color: '#e91e63',
-            href: 'projects',
-        },
-        {
-            name: 'Experience',
-            color: '#9c27b0',
-            href: 'timeline',
-        },
-        {
-            name: 'Blog',
-            color: '#673ab7',
-            href: 'blog',
-        },
-        {
-            name: 'Contact',
-            color: '#3f51b5',
-            href: 'contact',
-        },
-    ]
+const NAV_LINKS = [
+    { label: 'Projects', to: 'projects' },
+    { label: 'Experience', to: 'experience' },
+    { label: 'Blog', to: 'blog' },
+    { label: 'Contact', to: 'contact' },
+]
+
+const Nav = ({ theme, toggleTheme }) => {
+    const [open, setOpen] = useState(false)
+
+    const closeMenu = () => setOpen(false)
 
     return (
-        <NavContainer>
-            <NavMobileIcon onClick={toggle}>
-                <FaBars />
-            </NavMobileIcon>
-            <NavMenu>
-                {items.map((item, index) => (
-                    <NavLinks
-                        to={item.href}
-                        smooth={true}
-                        duration={500}
-                        spy={true}
-                        exact={true}
-                        activeClass="active"
-                        offset={-80}
-                    >
-                        {item.name}
-                    </NavLinks>
-                ))}
-            </NavMenu>
-        </NavContainer>
+        <nav className="nav">
+            <div className="nav-inner">
+                <span className="nav-logo">CV</span>
+
+                <button
+                    className="nav-hamburger"
+                    onClick={() => setOpen((o) => !o)}
+                    aria-label={open ? 'Close menu' : 'Open menu'}
+                    aria-expanded={open}
+                >
+                    {open ? '✕' : '☰'}
+                </button>
+
+                <div className={`nav-links${open ? ' open' : ''}`}>
+                    {NAV_LINKS.map((l) => (
+                        <Link
+                            key={l.to}
+                            to={l.to}
+                            smooth
+                            duration={500}
+                            offset={-70}
+                            className="nav-link"
+                            onClick={closeMenu}
+                        >
+                            {l.label}
+                        </Link>
+                    ))}
+                    <button className="nav-toggle" onClick={toggleTheme}>
+                        {theme === 'light' ? 'Dark' : 'Light'}
+                    </button>
+                </div>
+            </div>
+        </nav>
     )
 }
 
